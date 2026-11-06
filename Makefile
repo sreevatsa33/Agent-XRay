@@ -1,4 +1,4 @@
-.PHONY: test backend frontend
+.PHONY: test backend frontend mcp
 
 test:
 	cd backend && python -m unittest -v test_scanner
@@ -8,3 +8,6 @@ backend:
 
 frontend:
 	cd frontend && npm run dev
+
+mcp:
+	python backend/mcp_server.py

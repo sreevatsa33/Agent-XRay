@@ -2,7 +2,7 @@
 
 **Map the capabilities. Find the risky edges. Understand what your AI agent can reach.**
 
-Agent X-Ray is a local-first security workbench for reviewing Model Context Protocol (MCP) server configurations. It turns configuration metadata into an interactive topology, surfaces security review signals, and exports an evidence-oriented report.
+Agent X-Ray is a local-first security workbench and MCP tool server for reviewing Model Context Protocol (MCP) client configurations. It turns supplied configuration metadata into an interactive topology, surfaces evidence-oriented security review signals, and exports reports. Its companion agent skill guides compatible AI agents through safe analysis and clear reporting.
 
 > **Important:** Agent X-Ray performs static, heuristic analysis. It does not execute agents or MCP servers. Findings are review signals, not proof of exploitability; a clean scan is not a security guarantee.
 
@@ -23,6 +23,8 @@ AI agents gain capabilities through tools, servers, environment variables, and r
 - **Fast investigation:** filter and search findings, select the affected graph node, and inspect remediation.
 - **Export:** download a JSON report or CSV findings list.
 - **Local-first workflow:** upload a JSON file for analysis without running the configured agent.
+- **Native MCP tools:** expose `analyze_mcp_config` and `get_analysis_rules` over stdio for compatible AI clients.
+- **Agent skill:** includes a reusable `skills/agent-xray/SKILL.md` with a safe review workflow and reporting format.
 
 ## Quick start
 
@@ -59,6 +61,12 @@ Open the local URL printed by Vite, usually `http://localhost:5173`.
 ### 3. Try a scan
 
 Choose **Load demo** in the UI, or upload one of the sample configurations in `backend/`. The sample files are synthetic and contain no real credentials.
+
+## MCP server
+
+Agent X-Ray can be called directly by compatible AI agents through its MCP stdio server. Install dependencies from the repository root, then configure your client using the instructions in [docs/MCP-INTEGRATION.md](docs/MCP-INTEGRATION.md). The server exposes `analyze_mcp_config` and `get_analysis_rules`.
+
+The marketplace-ready skill file is [`SKILL.md`](SKILL.md) (also mirrored at [`skills/agent-xray/SKILL.md`](skills/agent-xray/SKILL.md)). A skill file does not install or start the MCP server; configure both components in the host client.
 
 ## API
 
@@ -98,13 +106,17 @@ python -m unittest -v test_scanner
 
 The tests cover plural file-read descriptions, nested schemas, capability matches, secret redaction, HTTP transport, unpinned packages, invalid input, and summary consistency.
 
+## Marketplace materials
+
+A product description, feature summary, suggested tags, limitations, and pricing approach are provided in [`marketplace/AGENSI-LISTING.md`](marketplace/AGENSI-LISTING.md).
+
 ## Architecture
 
 ```text
 React + Vite
     │ multipart JSON upload
     ▼
-FastAPI API
+FastAPI API / MCP stdio server
     │ validate + parse
     ▼
 Static scanner
@@ -117,7 +129,7 @@ Interactive React Flow topology
 
 ## Security and privacy notes
 
-- The scanner does not invoke configured commands or contact configured endpoints.
+- The scanner and MCP server do not invoke configured commands or contact configured endpoints.
 - Uploads are processed in memory by the API route and are not intentionally persisted.
 - Secret values are not included in finding evidence or report exports.
 - The local development CORS allowlist is intentionally limited to Vite localhost origins. Configure the exact deployed frontend origin before production deployment.

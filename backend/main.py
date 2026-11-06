@@ -12,7 +12,7 @@ MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 app = FastAPI(
     title="Agent X-Ray API",
     description="Local-first static security analysis for AI agent MCP configurations.",
-    version="1.0.0",
+    version="1.1.0",
 )
 
 allowed_origins = [
@@ -35,7 +35,7 @@ app.add_middleware(
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "agent-xray", "version": "1.0.0"}
+    return {"status": "ok", "service": "agent-xray", "version": "1.1.0"}
 
 
 @app.get("/api/rules")
@@ -43,7 +43,9 @@ def rules():
     return {
         "analysis_mode": "static",
         "executes_agent_code": False,
-        "finding_fields": ["severity", "confidence", "evidence", "remediation", "node_id"],
+        "finding_fields": ["rule_id", "severity", "confidence", "evidence", "remediation", "node_id"],
+        "supported_roots": ["mcpServers", "servers"],
+        "maximum_upload_bytes": MAX_UPLOAD_BYTES,
         "limitations": [
             "Tool capability matches are heuristic and depend on supplied metadata.",
             "Input-schema signals do not prove that an implementation is vulnerable.",

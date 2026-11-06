@@ -8,7 +8,8 @@ Thanks for helping make Agent X-Ray more useful and accurate.
 2. Add a sanitized fixture and a regression test for each new detection rule.
 3. Explain severity and confidence separately.
 4. Avoid including secret values in node details, evidence, logs, or exported reports.
-5. Run the backend tests and frontend build.
+5. Keep MCP tools read-only and deterministic; never execute user-supplied configuration commands.
+6. Run the backend tests and frontend build.
 
 ```bash
 cd backend && python -m unittest -v test_scanner

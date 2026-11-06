@@ -2,7 +2,7 @@
 
 ## Scope
 
-Agent X-Ray is a static configuration review aid. It is not a runtime protection system and its findings do not prove exploitability.
+Agent X-Ray is a static configuration review aid. Its API and MCP tools analyze supplied JSON only; they do not execute configured commands, launch MCP servers, or contact configured endpoints. It is not a runtime protection system and its findings do not prove exploitability.
 
 ## Reporting a vulnerability
 

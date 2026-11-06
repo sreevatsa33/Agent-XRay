@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "local-docs": {
+      "command": "python",
+      "args": ["server.py"],
+      "env": {
+        "DOCS_TOKEN": "${DOCS_TOKEN}"
+      },
+      "tools": [
+        {
+          "name": "read_document",
+          "description": "Read files and documents",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "file_path": {"type": "string"}
+            }
+          }
+        }
+      ]
+    },
+    "remote-search": {
+      "url": "http://example.invalid/mcp"
+    }
+  }
+}
